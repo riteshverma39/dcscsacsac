@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 Happy Birthday Devi Jii ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1,#84fab0);
+    color:white;
+}
+
+h1{
+    font-size:60px;
+    text-shadow:0 0 20px yellow;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+
+.message{
+    width:80%;
+    font-size:22px;
+    margin-top:20px;
+    line-height:1.7;
+}
+
+#cake{
+    font-size:150px;
+    cursor:pointer;
+    transition:.5s;
+    margin-top:20px;
+}
+
+#cake:hover{
+    transform:scale(1.1);
+}
+
+.balloon{
+    position:absolute;
+    font-size:60px;
+    cursor:pointer;
+    animation:float linear forwards;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+.pop{
+    animation:pop .4s forwards;
+}
+
+@keyframes pop{
+    to{
+        transform:scale(2);
+        opacity:0;
+    }
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-50px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+button{
+    margin-top:25px;
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff1493;
+    font-size:20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:gold;
+}
+
+#gift{
+    display:none;
+    font-size:28px;
+    margin-top:20px;
+    animation:blink 1.5s infinite;
+}
+
+@keyframes blink{
+from{opacity:.4;}
+to{opacity:1;}
+}
+
+/* Flying Birthday Message */
+.flyMessage{
+    position:absolute;
+    color:white;
+    font-size:30px;
+    font-weight:bold;
+    text-shadow:0 0 10px yellow,
+                 0 0 20px red,
+                 0 0 30px hotpink;
+    animation:flyUp 2s ease-out forwards;
+    pointer-events:none;
+    z-index:999;
+}
+
+@keyframes flyUp{
+0%{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+100%{
+opacity:0;
+transform:translateY(-180px) scale(1.5);
+}
+}
+
+.heart{
+    position:absolute;
+    animation:heartFly 5s linear forwards;
+}
+
+@keyframes heartFly{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday Devi Jii 🎉</h1>
+
+<div class="message">
+May your smile always shine brighter than the stars ✨.<br>
+May every dream come true 💖.<br>
+Thank you for always being so special, Devi Jii. ❤️<br><br>
+
+🎂 Have an amazing birthday filled with love, happiness, laughter and unforgettable memories. 🎁
+</div>
+
+<div id="cake">🎂</div>
+
+<button onclick="openSurprise()">🎁 Open Surprise</button>
+
+<div id="gift">
+💖 You are Amazing, Devi Jii! 💖<br>
+🌹 Stay Happy • Stay Blessed • Stay Awesome 🌹
+</div>
+
+<script>
+
+const cake = document.getElementById("cake");
+
+cake.onclick = function(){
+
+    cake.innerHTML = "🍰";
+
+    confetti();
+
+    alert("🎂 Cake Cut Successfully!\nHappy Birthday Devi Jii ❤️");
+
+    gift();
+}
+
+function balloon(){
+
+    let b = document.createElement("div");
+
+    b.className = "balloon";
+
+    b.innerHTML = "🎈";
+
+    b.style.left = Math.random()*95 + "vw";
+
+    b.style.animationDuration = (5+Math.random()*4) + "s";
+
+    document.body.appendChild(b);
+
+    b.onclick = function(e){
+
+        b.classList.add("pop");
+
+        confetti();
+
+        birthdayMessage(e.pageX,e.pageY);
+
+        setTimeout(()=>{
+            b.remove();
+        },400);
+    }
+
+    setTimeout(()=>{
+        b.remove();
+    },9000);
+}
+
+setInterval(balloon,600);
+
+function birthdayMessage(x,y){
+
+const msgs=[
+"🎉 Happiest Birthday, Devi Jii! 🎂",
+"🎂 Happy Birthday Devi Jii ❤️",
+"🥳 Enjoy Your Special Day!",
+"🎈 Stay Blessed, Devi Jii!",
+"💖 Lots of Love!",
+"🌸 Smile Forever!",
+"🎁 Best Wishes!",
+"✨ Keep Shining!"
+];
+
+let m=document.createElement("div");
+
+m.className="flyMessage";
+
+m.innerHTML=msgs[Math.floor(Math.random()*msgs.length)];
+
+m.style.left=x+"px";
+
+m.style.top=y+"px";
+
+document.body.appendChild(m);
+
+setTimeout(()=>{
+m.remove();
+},2000);
+
+}
+
+function confetti(){
+
+for(let i=0;i<100;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background="hsl("+Math.random()*360+",100%,50%)";
+
+c.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},5000);
+
+}
+
+}
+
+function gift(){
+
+document.getElementById("gift").style.display="block";
+
+confetti();
+
+}
+
+function openSurprise(){
+
+gift();
+
+alert("🎁 Surprise!\nWishing you a wonderful birthday, Devi Jii! ❤️");
+
+}
+
+function hearts(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},5000);
+
+}
+
+setInterval(hearts,300);
+
+</script>
+
+</body>
+</html>
